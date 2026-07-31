@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Entrenando en la Playa</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #0a2a43;
+      overflow: hidden;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #game-root {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    canvas { display: block; touch-action: none; }
+    /* Simple loader shown before Phaser boots */
+    #boot {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: linear-gradient(#7fd3ff, #ffe9a8);
+      color: #0a2a43; z-index: 5; font-weight: 700; letter-spacing: 1px;
+    }
+    #boot .sun { width: 64px; height: 64px; border-radius: 50%;
+      background: #ffd23f; box-shadow: 0 0 40px #ffb703;
+      animation: pulse 1.1s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.15);} }
+  </style>
+</head>
+<body>
+  <div id="boot"><div class="sun"></div><div>Preparando la playa…</div></div>
+  <div id="game-root"></div>
+
+  <!-- Phaser 3 (mismo motor que usa el juego de Quevedo), incluido en el proyecto -->
+  <script src="lib/phaser.min.js"></script>
+
+  <!-- Assets (ilustraciones vectoriales incrustadas) y audio -->
+  <script src="src/assets.js"></script>
+  <script src="src/scenery.js"></script>
+  <script src="src/background.js"></script>
+  <script src="src/audio.js"></script>
+
+  <!-- Escenas -->
+  <script src="src/scenes/PreloadScene.js"></script>
+  <script src="src/scenes/StartScene.js"></script>
+  <script src="src/scenes/GameScene.js"></script>
+  <script src="src/scenes/GameOverScene.js"></script>
+
+  <!-- Arranque -->
+  <script src="src/main.js"></script>
+</body>
+</html>
