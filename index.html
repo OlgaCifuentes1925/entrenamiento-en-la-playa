@@ -3,7 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Entrenando en la Playa</title>
+
+  <!-- ===================== SEO ===================== -->
+  <title>Entrenando en la Playa · Juego de entrenamiento en la playa online gratis</title>
+  <meta name="description" content="Entrenando en la Playa: juego online gratis para navegador. Corre por la playa y salta obstáculos (tablas de surf, castillos de arena, cangrejos, pelotas...). Un juego de entrenamiento en la playa sin descargas, con una sorpresa en el cielo." />
+  <meta name="keywords" content="juego entrenamiento en la playa, entrenando en la playa, juego de playa, juego de correr y saltar, juego runner playa, juego online gratis, cásate conmigo juego" />
+  <meta name="author" content="olga-cifuentes-1925" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#8fd7ff" />
+  <link rel="canonical" href="https://entrenamiento-en-la-playa-git3.netlify.app/" />
+
+  <!-- Open Graph (para compartir en WhatsApp, Facebook, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Entrenando en la Playa" />
+  <meta property="og:title" content="Entrenando en la Playa · Juego de entrenamiento en la playa" />
+  <meta property="og:description" content="Juego online gratis: corre por la playa y salta obstáculos. ¡Con una sorpresa en el cielo!" />
+  <meta property="og:url" content="https://entrenamiento-en-la-playa-git3.netlify.app/" />
+  <meta property="og:image" content="https://entrenamiento-en-la-playa-git3.netlify.app/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_ES" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Entrenando en la Playa · Juego de playa online gratis" />
+  <meta name="twitter:description" content="Corre por la playa y salta obstáculos. Juego online gratis para navegador." />
+  <meta name="twitter:image" content="https://entrenamiento-en-la-playa-git3.netlify.app/preview.png" />
+
+  <!-- Datos estructurados para Google (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Entrenando en la Playa",
+    "alternateName": "Juego de entrenamiento en la playa",
+    "description": "Juego de entrenamiento en la playa online y gratis: corre por la playa y salta obstáculos como tablas de surf, castillos de arena y cangrejos.",
+    "url": "https://entrenamiento-en-la-playa-git3.netlify.app/",
+    "image": "https://entrenamiento-en-la-playa-git3.netlify.app/preview.png",
+    "inLanguage": "es",
+    "genre": ["Arcade", "Runner", "Casual"],
+    "gamePlatform": "Navegador web",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "author": { "@type": "Person", "name": "olga-cifuentes-1925" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <!-- =============================================== -->
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
@@ -34,6 +81,24 @@
 <body>
   <div id="boot"><div class="sun"></div><div>Preparando la playa…</div></div>
   <div id="game-root"></div>
+
+  <!-- Contenido para buscadores y accesibilidad (no visible, pero indexable) -->
+  <div style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;">
+    <h1>Entrenando en la Playa — juego de entrenamiento en la playa online gratis</h1>
+    <p>
+      Entrenando en la Playa es un juego runner para navegador: corre por una playa
+      y salta obstáculos como tablas de surf, castillos de arena, pelotas, flotadores,
+      cubos y cangrejos, mientras al fondo pasan un crucero, un surfero y un barco.
+      Es un juego de entrenamiento en la playa, gratis y sin descargas. Desarrollado por
+      olga-cifuentes-1925.
+    </p>
+  </div>
+  <noscript>
+    <p style="color:#1b2a4a;text-align:center;font-family:Arial;padding:20px;">
+      Entrenando en la Playa es un juego online gratis. Activa JavaScript en tu
+      navegador para jugar: corre por la playa y salta los obstáculos.
+    </p>
+  </noscript>
 
   <!-- Phaser 3 (mismo motor que usa el juego de Quevedo), incluido en el proyecto -->
   <script src="lib/phaser.min.js"></script>
