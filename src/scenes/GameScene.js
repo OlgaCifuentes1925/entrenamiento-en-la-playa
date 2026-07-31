@@ -21,11 +21,28 @@ class GameScene extends Phaser.Scene {
     this.obstacles = [];
     this.decor = [];
     this.sky = [];
+    this.nightActivated = false;
+    this.finishTriggered = false;
+    this.nightDistance = 1000;
+    this.finishDistance = 2000;
 
     // Fondo
     Beach.addStatic(this);
     this.pan = Beach.addPanorama(this);   // skyline + mar largos (se repiten)
     this.foam = Beach.addShore(this);
+    this.nightOverlay = this.add.rectangle(W / 2, H / 2, W, H, 0x08112b, 0).setDepth(-50);
+    this.nightMoon = this.add.circle(W - 190, 120, 38, 0xf8f9ff, 0).setDepth(-49);
+    this.nightStars = this.add.container();
+    [
+      { x: 240, y: 80, r: 3 },
+      { x: 340, y: 140, r: 2.5 },
+      { x: 520, y: 62, r: 2 },
+      { x: 700, y: 108, r: 2.7 },
+      { x: 960, y: 80, r: 2.2 }
+    ].forEach((cfg) => {
+      const star = this.add.circle(cfg.x, cfg.y, cfg.r, 0xf8f9ff, 0).setDepth(-49);
+      this.nightStars.add(star);
+    });
 
     // Personaje (origen en los pies)
     this.player = this.add.sprite(W * 0.22, L.GROUND_Y, 'rosa_run1').setOrigin(0.5, 1).setDepth(10);
@@ -207,6 +224,8 @@ class GameScene extends Phaser.Scene {
       if (m % 100 === 0 && m > 0) SFX.point();
       this.meters = m;
       this.scoreText.setText(String(m).padStart(5, '0'));
+      if (!this.nightActivated && m >= this.nightDistance) this.activateNightMode();
+      if (!this.finishTriggered && m >= this.finishDistance) this.finishLevel();
     }
   }
 
@@ -336,6 +355,28 @@ class GameScene extends Phaser.Scene {
     this.pauseLayer.add([dim, panel, t, hint, cont]);
   }
   hidePauseOverlay() { if (this.pauseLayer) { this.pauseLayer.destroy(); this.pauseLayer = null; } }
+
+  activateNightMode() {
+    if (this.nightActivated || this.isOver) return;
+    this.nightActivated = true;
+    this.tweens.add({ targets: this.nightOverlay, alpha: 0.46, duration: 900, ease: 'Quad.easeOut' });
+    this.tweens.add({ targets: this.nightMoon, alpha: 1, scale: { from: 0.5, to: 1 }, duration: 900, ease: 'Back.easeOut' });
+    this.nightStars.list.forEach((star) => star.setAlpha(1));
+    this.pan.sky.setTint(0x3f5e88);
+    this.pan.sea.setTint(0x1e4f7c);
+    SFX.point();
+  }
+
+  finishLevel() {
+    if (this.finishTriggered || this.isOver) return;
+    this.finishTriggered = true;
+    this.isOver = true;
+    window.__ROSA_BEST__ = Math.max(window.__ROSA_BEST__ || 0, this.meters);
+    SFX.point();
+    this.time.delayedCall(400, () => {
+      this.scene.start('Finish', { score: this.meters, best: window.__ROSA_BEST__ });
+    });
+  }
 
   restart() {
     this.scene.restart();

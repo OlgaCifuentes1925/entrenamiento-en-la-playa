@@ -30,7 +30,7 @@ const config = {
       debug: false
     }
   },
-  scene: [PreloadScene, StartScene, GameScene, GameOverScene]
+  scene: [PreloadScene, StartScene, GameScene, GameOverScene, FinishScene]
 };
 
 const game = new Phaser.Game(config);
